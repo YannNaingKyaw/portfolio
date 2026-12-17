@@ -392,6 +392,15 @@
     padding:0 27px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.07)}
   .marq:hover .track{animation-play-state:paused}
   @keyframes marq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+  .line-chat{position:fixed;right:22px;bottom:22px;z-index:50}
+  .line-chat a{display:flex;align-items:center;padding:13px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.18);
+    background:rgba(13,16,20,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    color:var(--ink);font-weight:600;font-size:14px;letter-spacing:.01em;text-decoration:none;transition:.2s}
+  .line-chat a:hover{border-color:rgba(102,142,171,.9);background:rgba(255,255,255,.07);color:#fff}
+  .line-chat svg{width:20px;height:20px;flex:0 0 auto;color:var(--steel)}
+  .line-chat .lbl{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:.25s}
+  .line-chat a:hover .lbl{max-width:140px;opacity:1;margin-left:10px}
+  @media (max-width:420px){.line-chat{right:14px;bottom:14px}}
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
     .rv{opacity:1;transform:none}
@@ -1057,5 +1066,14 @@
   }, {threshold:.5});
   document.querySelectorAll('.count').forEach(el => cio.observe(el));
 </script>
+<div class="line-chat">
+  <a href="https://line.me/ti/p/ynk139" target="_blank" rel="noopener" aria-label="Chat on Line">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+      <path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.2"/>
+    </svg>
+    <span class="lbl">Chat on Line</span>
+  </a>
+</div>
 </body>
 </html>
